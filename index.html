@@ -101,4 +101,806 @@
           <radialGradient id="gradBall1" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fff185"/><stop offset="35%" stop-color="#f5b300"/><stop offset="100%" stop-color="#7a4b00"/></radialGradient>
           <radialGradient id="gradBall2" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#79b8ff"/><stop offset="35%" stop-color="#1f6feb"/><stop offset="100%" stop-color="#0a2e6b"/></radialGradient>
           <radialGradient id="gradBall3" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ff7b7b"/><stop offset="35%" stop-color="#d91e1e"/><stop offset="100%" stop-color="#5a0808"/></radialGradient>
-          <radialGradient id="gradBall4" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#d2a8ff"/><stop offset="35%" stop-color="#8
+          <radialGradient id="gradBall4" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#d2a8ff"/><stop offset="35%" stop-color="#8957e5"/><stop offset="100%" stop-color="#3d157a"/></radialGradient>
+          <radialGradient id="gradBall5" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ffa657"/><stop offset="35%" stop-color="#f06200"/><stop offset="100%" stop-color="#7a2e00"/></radialGradient>
+          <radialGradient id="gradBall6" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#7ee787"/><stop offset="35%" stop-color="#2ea043"/><stop offset="100%" stop-color="#0d4a1b"/></radialGradient>
+          <radialGradient id="gradBall7" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#da7c8d"/><stop offset="35%" stop-color="#8c1d38"/><stop offset="100%" stop-color="#430816"/></radialGradient>
+          <radialGradient id="gradAramithBlackBody" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#374151" /><stop offset="30%" stop-color="#1f2937" /><stop offset="70%" stop-color="#111827" /><stop offset="100%" stop-color="#030712" />
+          </radialGradient>
+          <radialGradient id="pocketDepth" cx="45%" cy="45%" r="50%">
+            <stop offset="0%" stop-color="#181818" /><stop offset="85%" stop-color="#080808" /><stop offset="100%" stop-color="#000000" />
+          </radialGradient>
+        </defs>
+        <!-- Rails & Diamonds -->
+        <rect x="0" y="0" width="1000" height="1000" fill="#26140d" rx="16" />
+        <rect x="36" y="36" width="928" height="928" fill="#3e2216" stroke="#1a0b06" stroke-width="2" />
+        <g fill="#d4af37" opacity="0.9">
+          <circle cx="310" cy="46" r="3.5"/><circle cx="500" cy="46" r="4.5"/><circle cx="690" cy="46" r="3.5"/>
+          <circle cx="310" cy="954" r="3.5"/><circle cx="500" cy="954" r="4.5"/><circle cx="690" cy="954" r="3.5"/>
+          <circle cx="46" cy="310" r="3.5"/><circle cx="46" cy="500" r="4.5"/><circle cx="46" cy="690" r="3.5"/>
+          <circle cx="954" cy="310" r="3.5"/><circle cx="954" cy="500" r="4.5"/><circle cx="954" cy="690" r="3.5"/>
+        </g>
+        <!-- Cushions -->
+        <polygon points="100,58 900,58 875,100 125,100" fill="#8c6634" />
+        <polygon points="942,100 942,900 900,875 900,125" fill="#8c6634" />
+        <polygon points="900,942 100,942 125,900 875,900" fill="#8c6634" />
+        <polygon points="58,900 58,100 100,125 100,875" fill="#8c6634" />
+        <!-- Bed -->
+        <rect x="100" y="100" width="800" height="800" fill="url(#feltAmbient)" stroke="#7e5c30" stroke-width="1.5" />
+        <line x1="100" y1="300" x2="900" y2="300" stroke="#a6814c" stroke-width="1" stroke-dasharray="3 4" />
+        <circle cx="500" cy="500" r="8" fill="#141414" stroke="#2b2b2b" stroke-width="1" />
+        <circle cx="500" cy="500" r="2.2" fill="#f5f5f5" />
+        <!-- 4 Corner Pockets -->
+        <path d="M 58 58 L 125 100 A 42 42 0 0 0 100 125 Z" fill="#111" /><circle cx="94" cy="94" r="38" fill="url(#pocketDepth)" stroke="#2f1a08" stroke-width="3" />
+        <path d="M 942 58 L 875 100 A 42 42 0 0 1 900 125 Z" fill="#111" /><circle cx="906" cy="94" r="38" fill="url(#pocketDepth)" stroke="#2f1a08" stroke-width="3" />
+        <path d="M 942 942 L 875 900 A 42 42 0 0 0 900 875 Z" fill="#111" /><circle cx="906" cy="906" r="38" fill="url(#pocketDepth)" stroke="#2f1a08" stroke-width="3" />
+        <path d="M 58 942 L 125 900 A 42 42 0 0 1 100 875 Z" fill="#111" /><circle cx="94" cy="906" r="38" fill="url(#pocketDepth)" stroke="#2f1a08" stroke-width="3" />
+        <!-- Balls Layer (BIH start - no cue ball rendered) -->
+        <g id="homeBallLayer"></g>
+      </svg>
+    </div>
+
+    <!-- Home Decks Container -->
+    <div id="homeDeck8Ball" class="w-full mt-2.5 flex flex-col gap-2.5"></div>
+    <div id="homeDeck9Ball" class="hidden w-full mt-2.5 flex flex-col gap-2.5"></div>
+    <div id="homeDeckStraight" class="hidden w-full mt-2.5 flex flex-col gap-2.5"></div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- VENUE 2: 8-FOOT SENIOR CENTER              -->
+  <!-- ========================================== -->
+  <main id="venueSenior" class="hidden w-full max-w-[540px] flex flex-col items-center">
+    <div class="text-xs text-gray-400 mb-2">✨ Horizontal 2:1 Geometry • Simonis Green Felt • 6 Pockets</div>
+    <div class="w-full max-w-[520px] aspect-[1000/540] relative mx-auto shadow-2xl rounded-[16px] overflow-hidden border border-[#221005]">
+      <svg id="seniorTableSvg" class="w-full h-full block rounded-[16px]" viewBox="0 0 1000 540">
+        <defs>
+          <radialGradient id="feltGreen" cx="50%" cy="50%" r="55%"><stop offset="60%" stop-color="#18723b"/><stop offset="100%" stop-color="#0f5128"/></radialGradient>
+          <linearGradient id="walnut" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#64351a"/><stop offset="50%" stop-color="#4a2410"/><stop offset="100%" stop-color="#321609"/></linearGradient>
+          <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient>
+          <radialGradient id="pocket8ft" cx="45%" cy="45%" r="50%"><stop offset="0%" stop-color="#141414"/><stop offset="100%" stop-color="#000"/></radialGradient>
+        </defs>
+        <rect x="0" y="0" width="1000" height="540" fill="url(#walnut)" rx="26" />
+        <rect x="100" y="70" width="800" height="400" fill="url(#feltGreen)" />
+        <line x1="300" y1="70" x2="300" y2="470" stroke="#0e5329" stroke-width="1.2" stroke-dasharray="3 3" />
+        <circle cx="500" cy="270" r="3.5" fill="#0b401f"/><circle cx="700" cy="270" r="4.5" fill="#0b401f"/><circle cx="300" cy="270" r="3.5" fill="#0b401f"/>
+        <g id="seniorOverlays"></g>
+        <circle cx="98" cy="68" r="30" fill="url(#pocket8ft)" stroke="url(#chrome)" stroke-width="3.5" />
+        <circle cx="98" cy="472" r="30" fill="url(#pocket8ft)" stroke="url(#chrome)" stroke-width="3.5" />
+        <circle cx="500" cy="46" r="24" fill="url(#pocket8ft)" stroke="url(#chrome)" stroke-width="3.5" />
+        <circle cx="500" cy="494" r="24" fill="url(#pocket8ft)" stroke="url(#chrome)" stroke-width="3.5" />
+        <circle cx="902" cy="68" r="30" fill="url(#pocket8ft)" stroke="url(#chrome)" stroke-width="3.5" />
+        <circle cx="902" cy="472" r="30" fill="url(#pocket8ft)" stroke="url(#chrome)" stroke-width="3.5" />
+        <g id="seniorBallLayer"></g>
+      </svg>
+    </div>
+    <div id="seniorDeck" class="w-full mt-2.5 flex flex-col gap-2.5"></div>
+  </main>
+
+<script>
+// ============================================================
+// STATE & CONSTANTS
+// ============================================================
+const TODAY_STR = () => new Date().toISOString().split('T')[0];
+const DAILY_TARGET_RACKS = 7; // 7 daily racks + 1 warm-up rack
+
+const TABLE_HOME = {
+  minX: 145, maxX: 855, minY: 145, maxY: 855,
+  ballRadius: 20.45, ballDiameter: 40.91,
+  pockets: [{x:94,y:94}, {x:906,y:94}, {x:906,y:906}, {x:94,y:906}]
+};
+
+let state = {
+  venue: localStorage.getItem('marks_active_venue_v1') || 'home',
+  diff: 1,
+  homeMode: localStorage.getItem('marks_home_mode_lock_v1') || 'straight_pool',
+  homeBalls: [],
+  match8: JSON.parse(localStorage.getItem('marks_home_match_v1') || 'null') || {
+    p1Wins:0, p2Wins:0, ties:0, currentRack:1, maxRacks:10, isTieBreaker:false,
+    rackStarter:1, activePlayer:1, p1TurnsCompleted:0, p2TurnsCompleted:0,
+    p1Suit:null, p2Suit:null, tableManuallyToggled:false
+  },
+  match9: JSON.parse(localStorage.getItem('marks_home_9ball_match_v1') || 'null') || {
+    p1Wins:0, p2Wins:0, raceTo:5, activePlayer:1, rackNumber:1,
+    p1Fouls:0, p2Fouls:0, isPushOut:false, ballInHand:false, tableManuallyToggled:false
+  },
+  sp: {
+    rackMisses: 0,
+    daily: (() => {
+      const saved = JSON.parse(localStorage.getItem('marks_home_sp_daily_v1') || 'null');
+      if (saved && saved.date === TODAY_STR()) {
+        if (typeof saved.warmupDone !== 'boolean') saved.warmupDone = saved.racksCompleted > 0;
+        return saved;
+      }
+      return { date: TODAY_STR(), warmupDone: false, racksCompleted: 0, misses: 0 };
+    })(),
+    lifetime: JSON.parse(localStorage.getItem('marks_home_sp_life_v1') || 'null') || { racksCompleted: 0, misses: 0 }
+  },
+  senior: JSON.parse(localStorage.getItem('marks_senior_drills_v1') || 'null') || {
+    activeMode: 'roll', racksAttempted:0, breakAndRuns:0, tableRuns:0, breakBallsMade:0,
+    breaksParked:0, breaksTotal:0, lastAction:null,
+    lifeRacksAttempted:0, lifeBreakAndRuns:0, lifeTableRuns:0, lifeBreakBallsMade:0, lifeBreaksParked:0, lifeBreaksTotal:0,
+    speedSelected: 1,
+    speedSession: {1:{hits:0,attempts:0},3:{hits:0,attempts:0},5:{hits:0,attempts:0},7:{hits:0,attempts:0}},
+    speedLifetime: {1:{hits:0,attempts:0},3:{hits:0,attempts:0},5:{hits:0,attempts:0},7:{hits:0,attempts:0}},
+    lastSpeedAction: null
+  }
+};
+
+// Two-tap inline confirmation flags (NO window.confirm)
+let confirmFlags = {
+  spDaily: false, spLife: false, reset8: false, reset9: false, seniorSpeedLife: false, seniorBreakLife: false
+};
+let spFeedbackMsg = null;
+
+// 15-Minute Senior Timer
+let timerSec = 900;
+let timerInterval = null;
+let timerRunning = false;
+
+function saveState() {
+  try {
+    localStorage.setItem('marks_active_venue_v1', state.venue);
+    localStorage.setItem('marks_home_mode_lock_v1', state.homeMode);
+    localStorage.setItem('marks_home_match_v1', JSON.stringify(state.match8));
+    localStorage.setItem('marks_home_9ball_match_v1', JSON.stringify(state.match9));
+    localStorage.setItem('marks_home_sp_daily_v1', JSON.stringify(state.sp.daily));
+    localStorage.setItem('marks_home_sp_life_v1', JSON.stringify(state.sp.lifetime));
+    localStorage.setItem('marks_senior_drills_v1', JSON.stringify(state.senior));
+  } catch(e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toastBanner');
+  document.getElementById('toastText').textContent = msg;
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 3800);
+}
+
+// ============================================================
+// RACK GENERATION (BIH Start - Object Balls Only)
+// ============================================================
+const dist = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+
+function isBlocked(s, e, obs, margin=42.9) {
+  const dx = e.x - s.x, dy = e.y - s.y, len = Math.hypot(dx, dy);
+  if (len === 0) return false;
+  const u = ((obs.x - s.x)*dx + (obs.y - s.y)*dy) / (len * len);
+  if (u <= 0.05 || u >= 0.95) return false;
+  return dist(obs, { x: s.x + u*dx, y: s.y + u*dy }) < margin;
+}
+
+function generateHomeRack() {
+  const minD = state.diff === 1 ? 105 : state.diff === 2 ? 70 : 48;
+  const configs = [];
+  if (state.homeMode === '9_ball') {
+    for (let i = 1; i <= 9; i++) configs.push({ type: 'numbered', number: i });
+  } else {
+    for (let i = 0; i < 7; i++) configs.push({ type: 'red' });
+    for (let i = 0; i < 7; i++) configs.push({ type: 'yellow' });
+    configs.push({ type: 'black' });
+  }
+
+  const maxHangers = Math.random() < 0.12 ? 1 : 0;
+  let placed = [], rackAttempts = 0, success = false;
+
+  while (!success && rackAttempts < 120) {
+    rackAttempts++;
+    placed = [];
+    let hangers = 0, failed = false;
+
+    for (let i = 0; i < configs.length; i++) {
+      let ok = false, tries = 0;
+      while (!ok && tries < 400) {
+        tries++;
+        const c = {
+          x: Math.floor(Math.random()*(TABLE_HOME.maxX - TABLE_HOME.minX)) + TABLE_HOME.minX,
+          y: Math.floor(Math.random()*(TABLE_HOME.maxY - TABLE_HOME.minY)) + TABLE_HOME.minY,
+          type: configs[i].type, number: configs[i].number, id: 'b-' + i + '-' + Date.now()
+        };
+        if (TABLE_HOME.pockets.some(p => dist(c, p) < 72)) continue;
+        const isHang = TABLE_HOME.pockets.some(p => dist(c, p) < 135);
+        if (isHang && hangers >= maxHangers) continue;
+        if (placed.some(b => dist(c, b) < minD)) continue;
+        if (state.diff === 1 && !TABLE_HOME.pockets.some(p => !placed.some(o => isBlocked(c, p, o)))) continue;
+        placed.push(c);
+        if (isHang) hangers++;
+        ok = true;
+      }
+      if (!ok) { failed = true; break; }
+    }
+    if (!failed) success = true;
+  }
+
+  state.homeBalls = placed;
+  renderAll();
+}
+
+// ============================================================
+// RENDERING
+// ============================================================
+function renderHomeTable() {
+  const wrap = document.getElementById('homeTableWrap');
+  const show8 = state.homeMode === '8_ball' && (!state.match8.p1Suit || state.match8.tableManuallyToggled);
+  const show9 = state.homeMode === '9_ball' && !state.match9.tableManuallyToggled;
+  const showSp = state.homeMode === 'straight_pool';
+  wrap.classList.toggle('hidden', !(show8 || show9 || showSp));
+
+  const layer = document.getElementById('homeBallLayer');
+  const R = TABLE_HOME.ballRadius;
+  let svg = '';
+
+  state.homeBalls.forEach(b => {
+    if (b.number === 9) {
+      svg += `<g class="cursor-pointer" transform="translate(${b.x},${b.y})" onclick="pocketHomeBall('${b.id}', this)">
+        <circle r="${R}" fill="url(#gradAramithBlackBody)" filter="url(#ballShadow)"/>
+        <rect x="${-R}" y="${-R*0.45}" width="${R*2}" height="${R*0.9}" fill="url(#gradBall1)"/>
+        <circle r="8.2" fill="#ffffff" stroke="#111827" stroke-width="0.8"/>
+        <text text-anchor="middle" dy="3.5" font-size="10" font-weight="900" fill="#000">9</text>
+        <line x1="-3.2" y1="5.6" x2="3.2" y2="5.6" stroke="#000" stroke-width="1.2"/>
+        <circle cx="-5" cy="-5" r="4.5" fill="rgba(255,255,255,0.28)"/>
+      </g>`;
+    } else if (typeof b.number === 'number') {
+      svg += `<g class="cursor-pointer" transform="translate(${b.x},${b.y})" onclick="pocketHomeBall('${b.id}', this)">
+        <circle r="${R}" fill="url(#gradBall${b.number})" filter="url(#ballShadow)"/>
+        <circle r="8" fill="#ffffff"/>
+        <text text-anchor="middle" dy="3.5" font-size="9.8" font-weight="900" fill="#000">${b.number}</text>
+        ${b.number===6 ? '<line x1="-3" y1="5.5" x2="3" y2="5.5" stroke="#000" stroke-width="1.2"/>' : ''}
+        <circle cx="-5" cy="-5" r="4.5" fill="rgba(255,255,255,0.25)"/>
+      </g>`;
+    } else {
+      const grad = b.type === 'red' ? 'url(#gradRed)' : b.type === 'yellow' ? 'url(#gradYellow)' : 'url(#gradBlack)';
+      svg += `<g class="cursor-pointer" transform="translate(${b.x},${b.y})" onclick="pocketHomeBall('${b.id}', this)">
+        <circle r="${R}" fill="${grad}" filter="url(#ballShadow)"/>
+        ${b.type==='black' ? '<circle r="8.5" fill="#fff"/><text text-anchor="middle" dy="3.8" font-size="10.5" font-weight="900" fill="#000">8</text>' : '<circle cx="-4.5" cy="-4.5" r="5" fill="rgba(255,255,255,0.3)"/>'}
+      </g>`;
+    }
+  });
+
+  layer.innerHTML = svg;
+}
+
+function pocketHomeBall(id, el) {
+  if (el) el.classList.add('pocketing');
+  setTimeout(() => {
+    const ball = state.homeBalls.find(b => b.id === id);
+    state.homeBalls = state.homeBalls.filter(b => b.id !== id);
+
+    if (state.homeMode === '8_ball' && ball && !state.match8.p1Suit && (ball.type==='red'||ball.type==='yellow')) {
+      const act = state.match8.activePlayer;
+      const other = ball.type === 'red' ? 'yellow' : 'red';
+      state.match8.p1Suit = act === 1 ? ball.type : other;
+      state.match8.p2Suit = act === 2 ? ball.type : other;
+      state.match8.tableManuallyToggled = false;
+    } else if (state.homeMode === '9_ball' && ball && ball.number === 9) {
+      win9BallRack(state.match9.activePlayer);
+      return;
+    } else if (state.homeMode === 'straight_pool' && state.homeBalls.length === 0) {
+      completeSpRack();
+      return;
+    }
+    saveState();
+    renderAll();
+  }, 190);
+}
+
+// ============================================================
+// STRAIGHT POOL DECK (1 WARM-UP + 7 DAILY RACKS, BIH START)
+// ============================================================
+function renderStraightPoolDeck() {
+  const el = document.getElementById('homeDeckStraight');
+  el.classList.toggle('hidden', state.homeMode !== 'straight_pool');
+  if (state.homeMode !== 'straight_pool') return;
+
+  const sp = state.sp;
+  const warmupDone = !!sp.daily.warmupDone;
+  const rDone = sp.daily.racksCompleted;
+  const dailyTotalBalls = Math.max(15, rDone * 15);
+  const dailyAcc = Math.max(0, ((dailyTotalBalls - sp.daily.misses) / dailyTotalBalls) * 100);
+
+  const lifeRacks = sp.lifetime.racksCompleted;
+  const lifeTotalBalls = Math.max(15, lifeRacks * 15);
+  const lifeAcc = Math.max(0, ((lifeTotalBalls - sp.lifetime.misses) / lifeTotalBalls) * 100);
+
+  const accColor = a => a >= 90 ? 'text-[#56d364] bg-[#238636]/15 border-[#2ea043]/30' : a >= 75 ? 'text-[#ffd700] bg-[#d29922]/15 border-[#ffd700]/30' : 'text-[#ff7b72] bg-[#da3633]/15 border-[#da3633]/30';
+
+  // 1 Warm-Up segment + 7 Daily Rack segments
+  const warmupSeg = `<div title="Warm-Up Rack" class="w-10 rounded-[3px] border flex items-center justify-center text-[9px] font-black tracking-tighter ${warmupDone ? 'bg-[#1f6feb] border-[#58a6ff] text-white' : 'bg-[#161b22] border-[#58a6ff]/60 text-[#58a6ff]'}">W</div>`;
+  const dailySegs = Array.from({length: DAILY_TARGET_RACKS}).map((_,i) =>
+    `<div class="flex-1 rounded-[3px] border ${i < rDone ? 'bg-[#d4af37] border-[#ffd700]' : 'bg-[#21262d] border-[#30363d]'}"></div>`
+  ).join('');
+
+  const statusBadge = !warmupDone
+    ? `Warm-Up • 0 / ${DAILY_TARGET_RACKS} Racks`
+    : rDone >= DAILY_TARGET_RACKS
+      ? `${DAILY_TARGET_RACKS} / ${DAILY_TARGET_RACKS} + Warm-Up Done`
+      : `${rDone} / ${DAILY_TARGET_RACKS} Racks (+ Warm-Up)`;
+
+  const currentRackLabel = !warmupDone
+    ? 'Warm-Up Rack'
+    : rDone < DAILY_TARGET_RACKS
+      ? `Rack ${rDone + 1} of ${DAILY_TARGET_RACKS}`
+      : 'All 7 + Warm-Up Done';
+
+  const completeBtnLabel = !warmupDone ? '★ Finish Warm-Up' : '★ Complete Rack';
+
+  el.innerHTML = `
+    ${spFeedbackMsg ? `<div class="bg-[#1f6feb]/20 border border-[#388bfd] text-[#79b8ff] px-3 py-1.5 rounded-lg text-xs font-bold text-center">✓ ${spFeedbackMsg}</div>` : ''}
+    <div class="bg-[#131822] border border-[#263142] rounded-xl p-3 flex flex-col gap-2 shadow">
+      <div class="flex justify-between items-center text-xs">
+        <div class="flex items-center gap-1.5">
+          <span class="font-extrabold uppercase tracking-wide text-[#d4af37]">Daily Racks</span>
+          <button onclick="adjustSpRacks(-1)" class="w-5 h-5 rounded bg-[#21262d] text-gray-300 font-black text-xs border border-[#30363d] cursor-pointer">-</button>
+          <button onclick="adjustSpRacks(1)" class="w-5 h-5 rounded bg-[#21262d] text-gray-300 font-black text-xs border border-[#30363d] cursor-pointer">+</button>
+        </div>
+        <span class="font-bold text-[#58a6ff] bg-[#0f131a] px-2.5 py-0.5 rounded border border-[#232a36]">${statusBadge}</span>
+      </div>
+      <div class="flex gap-1.5 h-3.5 w-full">${warmupSeg}<div class="w-[1px] bg-[#30363d]"></div>${dailySegs}</div>
+    </div>
+
+    <div class="bg-[#131822] border border-[#263142] rounded-xl p-3.5 shadow">
+      <div class="grid grid-cols-3 gap-2.5 text-center">
+        <div class="bg-[#11141a] border ${!warmupDone ? 'border-[#58a6ff]/60' : 'border-[#232834]'} rounded-xl p-3 flex flex-col items-center justify-center">
+          <span class="text-[10px] font-extrabold uppercase text-gray-400">Rack Misses</span>
+          <div class="text-3xl font-black text-[#ff7b72] tabular-nums mt-1">${sp.rackMisses}</div>
+          <span class="text-[11px] font-bold mt-1.5 ${!warmupDone ? 'text-[#58a6ff]' : 'text-gray-400'}">${currentRackLabel}</span>
+        </div>
+
+        <div class="bg-[#11141a] border border-[#232834] rounded-xl p-3 flex flex-col items-center justify-center">
+          <div class="flex items-center justify-between w-full px-0.5">
+            <span class="text-[10px] font-extrabold uppercase text-gray-400">Today Misses</span>
+            <div class="flex gap-1">
+              <button onclick="adjustSpMisses(-1)" class="w-4 h-4 rounded bg-[#21262d] text-gray-300 font-black text-[10px] cursor-pointer">-</button>
+              <button onclick="adjustSpMisses(1)" class="w-4 h-4 rounded bg-[#21262d] text-gray-300 font-black text-[10px] cursor-pointer">+</button>
+            </div>
+          </div>
+          <div class="text-3xl font-black text-[#ff7b72] tabular-nums mt-1">${sp.daily.misses}</div>
+          <div class="text-xs font-black tabular-nums mt-1.5 px-2 py-0.5 rounded border ${accColor(dailyAcc)}">${dailyAcc.toFixed(1)}% Acc</div>
+          <div class="text-[10px] text-gray-400 mt-1">${rDone} of ${DAILY_TARGET_RACKS} racks</div>
+        </div>
+
+        <div class="bg-[#11141a] border border-[#232834] rounded-xl p-3 flex flex-col items-center justify-center">
+          <span class="text-[10px] font-extrabold uppercase text-gray-400">Lifetime Misses</span>
+          <div class="text-3xl font-black text-[#d4af37] tabular-nums mt-1">${sp.lifetime.misses}</div>
+          <div class="text-xs font-black tabular-nums mt-1.5 px-2 py-0.5 rounded border ${accColor(lifeAcc)}">${lifeAcc.toFixed(1)}% Acc</div>
+          <div class="text-[10px] text-gray-400 mt-1">${lifeRacks} ${lifeRacks===1?'rack':'racks'} total</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="recordSpMiss()" class="min-h-[68px] py-4 px-3 rounded-2xl font-black text-base tracking-wider bg-[#da3633]/20 border-2 border-[#da3633] text-[#ff7b72] active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2">✕ Record Miss</button>
+      <button onclick="completeSpRack()" class="min-h-[68px] py-4 px-3 rounded-2xl font-black text-base tracking-wider bg-[#2ea043]/20 border-2 border-[#2ea043] text-[#56d364] active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2">${completeBtnLabel}</button>
+    </div>
+
+    <div class="bg-[#131822] border border-[#263142] rounded-xl p-2.5 flex flex-col gap-1.5 shadow">
+      <div class="flex justify-between items-center text-[11px] font-bold uppercase text-gray-400">
+        <span>Reset Controls:</span>
+        <span class="text-[10px] text-gray-500 font-normal normal-case">(Two-tap confirmation)</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="resetSpRack()" class="py-2.5 px-2 text-xs font-bold text-gray-200 bg-[#21262d] border border-[#30363d] rounded-lg cursor-pointer">↺ Reset Rack</button>
+        <button onclick="tapResetSpDaily()" class="py-2.5 px-2 text-xs font-bold rounded-lg border cursor-pointer ${confirmFlags.spDaily ? 'bg-[#d29922] text-black border-[#ffd700] font-black animate-confirm' : 'text-gray-200 bg-[#21262d] border-[#30363d]'}">${confirmFlags.spDaily ? '⚠️ Confirm?' : '↺ Reset Today'}</button>
+        <button onclick="tapResetSpLife()" class="py-2.5 px-2 text-xs font-bold rounded-lg border cursor-pointer ${confirmFlags.spLife ? 'bg-[#da3633] text-white border-[#f85149] font-black animate-confirm' : 'text-[#ff7b72] bg-[#21262d] border-[#da3633]/40'}">${confirmFlags.spLife ? '⚠️ Erase Life?' : '⚠️ Lifetime'}</button>
+      </div>
+    </div>
+  `;
+}
+
+function recordSpMiss() {
+  state.sp.rackMisses++;
+  // Only count scored daily racks (after warm-up) toward Today and Lifetime misses
+  if (state.sp.daily.warmupDone) {
+    state.sp.daily.misses++;
+    state.sp.lifetime.misses++;
+  }
+  saveState(); renderStraightPoolDeck();
+}
+
+function completeSpRack() {
+  state.sp.rackMisses = 0;
+  if (!state.sp.daily.warmupDone) {
+    state.sp.daily.warmupDone = true;
+    spFeedbackMsg = 'Warm-up complete — starting Rack 1 of 7';
+    setTimeout(() => { spFeedbackMsg = null; renderStraightPoolDeck(); }, 2200);
+  } else {
+    state.sp.daily.racksCompleted++;
+    state.sp.lifetime.racksCompleted++;
+  }
+  saveState(); generateHomeRack();
+}
+
+function adjustSpMisses(d) {
+  state.sp.daily.misses = Math.max(0, state.sp.daily.misses + d);
+  state.sp.lifetime.misses = Math.max(0, state.sp.lifetime.misses + d);
+  saveState(); renderStraightPoolDeck();
+}
+
+function adjustSpRacks(d) {
+  if (d > 0) {
+    if (!state.sp.daily.warmupDone) {
+      state.sp.daily.warmupDone = true;
+    } else {
+      state.sp.daily.racksCompleted++;
+      state.sp.lifetime.racksCompleted++;
+    }
+  } else if (d < 0) {
+    if (state.sp.daily.racksCompleted > 0) {
+      state.sp.daily.racksCompleted--;
+      state.sp.lifetime.racksCompleted = Math.max(0, state.sp.lifetime.racksCompleted - 1);
+    } else if (state.sp.daily.warmupDone) {
+      state.sp.daily.warmupDone = false;
+    }
+  }
+  saveState(); renderStraightPoolDeck();
+}
+
+function resetSpRack() {
+  if (state.sp.daily.warmupDone) {
+    state.sp.daily.misses = Math.max(0, state.sp.daily.misses - state.sp.rackMisses);
+    state.sp.lifetime.misses = Math.max(0, state.sp.lifetime.misses - state.sp.rackMisses);
+  }
+  state.sp.rackMisses = 0;
+  spFeedbackMsg = 'Rack reset'; setTimeout(() => { spFeedbackMsg = null; renderStraightPoolDeck(); }, 1500);
+  saveState(); generateHomeRack();
+}
+
+function tapResetSpDaily() {
+  if (!confirmFlags.spDaily) {
+    confirmFlags.spDaily = true; confirmFlags.spLife = false;
+    renderStraightPoolDeck();
+    setTimeout(() => { confirmFlags.spDaily = false; renderStraightPoolDeck(); }, 3500);
+  } else {
+    confirmFlags.spDaily = false;
+    state.sp.rackMisses = 0;
+    state.sp.daily = { date: TODAY_STR(), warmupDone: false, racksCompleted: 0, misses: 0 };
+    spFeedbackMsg = 'Today reset (Warm-Up + 7 racks)'; setTimeout(() => { spFeedbackMsg = null; renderStraightPoolDeck(); }, 2000);
+    saveState(); generateHomeRack();
+  }
+}
+
+function tapResetSpLife() {
+  if (!confirmFlags.spLife) {
+    confirmFlags.spLife = true; confirmFlags.spDaily = false;
+    renderStraightPoolDeck();
+    setTimeout(() => { confirmFlags.spLife = false; renderStraightPoolDeck(); }, 3500);
+  } else {
+    confirmFlags.spLife = false;
+    state.sp.lifetime = { racksCompleted: 0, misses: 0 };
+    spFeedbackMsg = 'Lifetime stats cleared'; setTimeout(() => { spFeedbackMsg = null; renderStraightPoolDeck(); }, 2000);
+    saveState(); renderStraightPoolDeck();
+  }
+}
+
+// ============================================================
+// 8-BALL & 9-BALL HOME DECKS
+// ============================================================
+function render8BallDeck() {
+  const el = document.getElementById('homeDeck8Ball');
+  el.classList.toggle('hidden', state.homeMode !== '8_ball');
+  if (state.homeMode !== '8_ball') return;
+  const m = state.match8, done = m.p1Wins + m.p2Wins + m.ties, isP1 = m.activePlayer === 1;
+  const pips = p => [1,2,3].map(i => {
+    const doneP = i <= (p===1?m.p1TurnsCompleted:m.p2TurnsCompleted);
+    const activeP = i === (p===1?m.p1TurnsCompleted:m.p2TurnsCompleted)+1 && m.activePlayer===p;
+    const suit = p===1?m.p1Suit:m.p2Suit;
+    let cls = 'bg-[#161b22] border-[#30363d]';
+    if (doneP) cls = suit==='red'?'bg-[#da3633] border-[#ff7b7b]':suit==='yellow'?'bg-[#f5b300] border-[#fff185]':'bg-black border-gray-500';
+    else if (activeP) cls = 'scale-125 border-white bg-[#1f2937]';
+    return `<div class="w-3.5 h-3.5 rounded-full border ${cls}"></div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="bg-[#131822] border border-[#263142] rounded-xl p-3 flex flex-col gap-2 shadow">
+      <div class="flex justify-between items-center text-xs">
+        <span class="font-extrabold uppercase text-[#d4af37]">${m.isTieBreaker ? 'Sudden Death Tie-Breaker' : 'Best of 10 Series'}</span>
+        <span class="font-bold text-gray-400 bg-[#0f131a] px-2.5 py-0.5 rounded border border-[#232a36]">Racks: ${done} of 10</span>
+      </div>
+      <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2.5">
+        <div onclick="set8Player(1)" class="p-3 rounded-lg border-2 cursor-pointer text-center ${isP1?'border-[#58a6ff] bg-[#58a6ff]/10':'border-[#232834] bg-[#11141a]'}">
+          <div class="text-xs font-extrabold uppercase ${isP1?'text-white':'text-gray-400'}">P1</div>
+          <div class="text-4xl font-black text-[#58a6ff] tabular-nums">${m.p1Wins}</div>
+        </div>
+        <div class="flex items-center"><div class="text-sm font-black text-[#d4af37] bg-[#d4af37]/15 border border-[#d4af37]/40 px-3 py-2 rounded-lg">${m.ties} TIES</div></div>
+        <div onclick="set8Player(2)" class="p-3 rounded-lg border-2 cursor-pointer text-center ${!isP1?'border-[#d2a8ff] bg-[#d2a8ff]/10':'border-[#232834] bg-[#11141a]'}">
+          <div class="text-xs font-extrabold uppercase ${!isP1?'text-white':'text-gray-400'}">P2</div>
+          <div class="text-4xl font-black text-[#d2a8ff] tabular-nums">${m.p2Wins}</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-[#131822] border border-[#263142] rounded-lg px-3 py-2 flex items-center justify-between text-xs">
+      <span>${!m.p1Suit ? `P${m.activePlayer}: Tap Suit` : 'Assigned:'} ${m.p1Suit ? `<button onclick="toggle8Table()" class="ml-2 bg-[#21262d] px-2 py-0.5 rounded border border-[#30363d]">${(!m.p1Suit||m.tableManuallyToggled)?'Hide Table':'View Table'}</button>`:''}</span>
+      <div class="flex gap-3">
+        <button onclick="claimSuit('red')" class="px-2 py-1 rounded bg-[#da3633]/20 border border-[#da3633] font-bold">🔴 ${m.p1Suit==='red'?'P1':m.p2Suit==='red'?'P2':'Open'}</button>
+        <button onclick="claimSuit('yellow')" class="px-2 py-1 rounded bg-[#f5b300]/20 border border-[#f5b300] font-bold">🟡 ${m.p1Suit==='yellow'?'P1':m.p2Suit==='yellow'?'P2':'Open'}</button>
+      </div>
+    </div>
+    <div class="bg-[#11141a] border border-[#263142] rounded-lg px-3 py-2 flex items-center justify-between text-xs">
+      <div class="flex flex-col gap-1"><span class="text-[10px] text-gray-400 font-bold">P1 TURNS</span><div class="flex gap-1.5">${pips(1)}</div></div>
+      <span class="font-black">P${m.activePlayer}'s Turn</span>
+      <div class="flex flex-col gap-1 items-end"><span class="text-[10px] text-gray-400 font-bold">P2 TURNS</span><div class="flex gap-1.5">${pips(2)}</div></div>
+    </div>
+    <button onclick="end8Turn()" class="w-full py-3.5 rounded-xl font-black text-base bg-[#da3633]/20 border border-[#da3633] text-[#ff7b72] cursor-pointer">✕ MISS / PASS TURN</button>
+    <div class="grid grid-cols-2 gap-2.5">
+      <button onclick="win8Rack(1)" class="py-3 rounded-xl font-black text-sm bg-[#58a6ff]/20 border border-[#58a6ff] text-[#58a6ff] cursor-pointer">★ P1 Wins Rack</button>
+      <button onclick="win8Rack(2)" class="py-3 rounded-xl font-black text-sm bg-[#d2a8ff]/20 border border-[#d2a8ff] text-[#d2a8ff] cursor-pointer">★ P2 Wins Rack</button>
+    </div>
+    <button onclick="tapReset8()" class="w-full py-2.5 text-xs font-bold rounded-lg border cursor-pointer ${confirmFlags.reset8?'bg-[#da3633] text-white border-[#f85149] font-black animate-confirm':'text-gray-400 bg-[#181c24] border-[#30363d]'}">${confirmFlags.reset8?'⚠️ Tap to Confirm Reset 10-Rack Match':'↺ Reset 10-Rack Match'}</button>
+  `;
+}
+
+function set8Player(p){ state.match8.activePlayer=p; saveState(); render8BallDeck(); }
+function toggle8Table(){ state.match8.tableManuallyToggled=!state.match8.tableManuallyToggled; saveState(); renderAll(); }
+function claimSuit(s){ if(state.match8.p1Suit) return; const a=state.match8.activePlayer, o=s==='red'?'yellow':'red'; state.match8.p1Suit=a===1?s:o; state.match8.p2Suit=a===2?s:o; saveState(); renderAll(); }
+function end8Turn(){
+  const m=state.match8, cur=m.activePlayer, st=m.rackStarter, sec=st===1?2:1;
+  if(cur===st){ if(st===1) m.p1TurnsCompleted=Math.min(3,m.p1TurnsCompleted+1); else m.p2TurnsCompleted=Math.min(3,m.p2TurnsCompleted+1); m.activePlayer=sec; }
+  else { if(sec===2) m.p2TurnsCompleted=Math.min(3,m.p2TurnsCompleted+1); else m.p1TurnsCompleted=Math.min(3,m.p1TurnsCompleted+1);
+    if(m.p1TurnsCompleted>=3 && m.p2TurnsCompleted>=3){ m.ties++; showToast('🤝 Rack Ruled a Tie (3 Innings Complete)'); advance8Rack(); return; }
+    m.activePlayer=st;
+  }
+  saveState(); render8BallDeck();
+}
+function win8Rack(w){ if(w===1) state.match8.p1Wins++; else state.match8.p2Wins++; advance8Rack(); }
+function advance8Rack(){
+  const m=state.match8, done=m.p1Wins+m.p2Wins+m.ties, nextSt=m.rackStarter===1?2:1;
+  if(done>=m.maxRacks){
+    if(m.p1Wins>m.p2Wins) showToast(`🏆 MATCH OVER! P1 wins ${m.p1Wins}-${m.p2Wins}!`);
+    else if(m.p2Wins>m.p1Wins) showToast(`🏆 MATCH OVER! P2 wins ${m.p2Wins}-${m.p1Wins}!`);
+    else { m.isTieBreaker=true; showToast('⚡ Tie-Breaker Sudden Death Rack!'); }
+  }
+  m.rackStarter=nextSt; m.activePlayer=nextSt; m.p1TurnsCompleted=0; m.p2TurnsCompleted=0; m.p1Suit=null; m.p2Suit=null; m.tableManuallyToggled=false;
+  saveState(); generateHomeRack();
+}
+function tapReset8(){
+  if(!confirmFlags.reset8){ confirmFlags.reset8=true; render8BallDeck(); setTimeout(()=>{confirmFlags.reset8=false; render8BallDeck();},3500); }
+  else { confirmFlags.reset8=false; state.match8={p1Wins:0,p2Wins:0,ties:0,currentRack:1,maxRacks:10,isTieBreaker:false,rackStarter:1,activePlayer:1,p1TurnsCompleted:0,p2TurnsCompleted:0,p1Suit:null,p2Suit:null,tableManuallyToggled:false}; saveState(); generateHomeRack(); }
+}
+
+function render9BallDeck() {
+  const el = document.getElementById('homeDeck9Ball');
+  el.classList.toggle('hidden', state.homeMode !== '9_ball');
+  if (state.homeMode !== '9_ball') return;
+  const m = state.match9, isP1 = m.activePlayer === 1;
+  const nums = state.homeBalls.filter(b=>typeof b.number==='number').map(b=>b.number).sort((a,b)=>a-b);
+  const low = nums.length ? nums[0] : null;
+
+  el.innerHTML = `
+    <div class="bg-[#131822] border border-[#263142] rounded-xl p-3 flex flex-col gap-2 shadow">
+      <div class="flex justify-between items-center text-xs">
+        <span class="font-extrabold uppercase text-[#d4af37]">9-Ball • CSI Rules • Rack #${m.rackNumber}</span>
+        <div class="flex items-center gap-1">
+          <span class="text-[11px] text-gray-400">Race to:</span>
+          <select onchange="state.match9.raceTo=Number(this.value);saveState();render9BallDeck()" class="bg-[#21262d] text-white px-2 py-0.5 rounded border border-[#30363d]">
+            ${[3,5,7,9].map(v=>`<option value="${v}" ${m.raceTo===v?'selected':''}>${v}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-[1fr_auto_1fr] items-stretch gap-2.5">
+        <div onclick="state.match9.activePlayer=1;saveState();render9BallDeck()" class="p-3 rounded-lg border-2 cursor-pointer text-center ${isP1?'border-[#58a6ff] bg-[#58a6ff]/10':'border-[#232834] bg-[#11141a]'}">
+          <div class="text-xs font-extrabold uppercase">P1</div>
+          <div class="text-4xl font-black text-[#58a6ff] tabular-nums">${m.p1Wins}</div>
+          <div class="text-[10px] text-red-400 font-bold mt-1">Fouls: ${m.p1Fouls}/3</div>
+        </div>
+        <div class="flex flex-col items-center justify-center px-1">
+          <span class="text-[10px] text-gray-400 font-bold">RACE</span>
+          <span class="text-xl font-black text-[#d4af37]">${m.raceTo}</span>
+          ${m.ballInHand ? '<span class="text-[9px] font-black text-[#56d364] bg-[#2ea043]/15 px-1.5 py-0.5 rounded mt-1">BIH</span>' : ''}
+        </div>
+        <div onclick="state.match9.activePlayer=2;saveState();render9BallDeck()" class="p-3 rounded-lg border-2 cursor-pointer text-center ${!isP1?'border-[#d2a8ff] bg-[#d2a8ff]/10':'border-[#232834] bg-[#11141a]'}">
+          <div class="text-xs font-extrabold uppercase">P2</div>
+          <div class="text-4xl font-black text-[#d2a8ff] tabular-nums">${m.p2Wins}</div>
+          <div class="text-[10px] text-red-400 font-bold mt-1">Fouls: ${m.p2Fouls}/3</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-[#131822] border border-[#263142] rounded-lg px-3 py-2 flex items-center justify-between text-xs">
+      <div><span class="text-[10px] text-gray-400 font-bold block">LEGAL OBJECT BALL:</span><span class="font-black text-[#ffd700]">${low ? 'Ball #'+low : 'Cleared'}</span></div>
+      <div class="flex items-center gap-1.5 bg-[#090d14] px-2.5 py-1 rounded border border-[#263445]">
+        <div class="w-5 h-5 rounded-full bg-[#111827] border border-gray-600 flex items-center justify-center text-[9px] font-black text-yellow-400">9</div>
+        <span class="text-[10px] font-bold text-[#d4af37]">Aramith Black</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-2">
+      <button onclick="miss9Ball()" class="py-2.5 rounded-xl text-xs font-bold bg-[#21262d] border border-[#30363d] text-gray-300 cursor-pointer">Miss / Pass</button>
+      <button onclick="miss9Ball()" class="py-2.5 rounded-xl text-xs font-bold bg-[#181f2a] border border-[#2e3b4d] text-[#58a6ff] cursor-pointer">🛡️ Safety</button>
+      <button onclick="handle9Foul()" class="py-2.5 rounded-xl text-xs font-bold bg-[#da3633]/20 border border-[#da3633] text-[#ff7b72] cursor-pointer">⚠️ Foul (BIH)</button>
+    </div>
+    <div class="grid grid-cols-2 gap-2.5">
+      <button onclick="win9BallRack(1)" class="py-3 rounded-xl font-black text-sm bg-[#58a6ff]/20 border border-[#58a6ff] text-[#58a6ff] cursor-pointer">★ P1 Wins Rack</button>
+      <button onclick="win9BallRack(2)" class="py-3 rounded-xl font-black text-sm bg-[#d2a8ff]/20 border border-[#d2a8ff] text-[#d2a8ff] cursor-pointer">★ P2 Wins Rack</button>
+    </div>
+    <button onclick="tapReset9()" class="w-full py-2.5 text-xs font-bold rounded-lg border cursor-pointer ${confirmFlags.reset9?'bg-[#da3633] text-white border-[#f85149] font-black animate-confirm':'text-gray-400 bg-[#181c24] border-[#30363d]'}">${confirmFlags.reset9?'⚠️ Tap to Confirm Reset 9-Ball':'↺ Reset 9-Ball Match'}</button>
+  `;
+}
+
+function miss9Ball(){ const c=state.match9.activePlayer; if(c===1) state.match9.p1Fouls=0; else state.match9.p2Fouls=0; state.match9.activePlayer=c===1?2:1; state.match9.ballInHand=false; saveState(); render9BallDeck(); }
+function handle9Foul(){
+  const m=state.match9, c=m.activePlayer, opp=c===1?2:1;
+  if(c===1) m.p1Fouls++; else m.p2Fouls++;
+  if((c===1?m.p1Fouls:m.p2Fouls)>=3){ showToast(`⚠️ 3 Consecutive Fouls! Rack awarded to P${opp}`); win9BallRack(opp); return; }
+  m.ballInHand=true; m.activePlayer=opp; saveState(); renderAll();
+}
+function win9BallRack(w){
+  const m=state.match9; if(w===1) m.p1Wins++; else m.p2Wins++;
+  if(m.p1Wins>=m.raceTo || m.p2Wins>=m.raceTo) showToast(`🏆 CSI CHAMPION! P${w} wins the race to ${m.raceTo}!`);
+  m.rackNumber++; m.p1Fouls=0; m.p2Fouls=0; m.ballInHand=false; m.activePlayer=w;
+  saveState(); generateHomeRack();
+}
+function tapReset9(){
+  if(!confirmFlags.reset9){ confirmFlags.reset9=true; render9BallDeck(); setTimeout(()=>{confirmFlags.reset9=false; render9BallDeck();},3500); }
+  else { confirmFlags.reset9=false; state.match9={p1Wins:0,p2Wins:0,raceTo:5,activePlayer:1,rackNumber:1,p1Fouls:0,p2Fouls:0,isPushOut:false,ballInHand:false,tableManuallyToggled:false}; saveState(); generateHomeRack(); }
+}
+
+// ============================================================
+// SENIOR CENTER 8-FT TABLE & DRILLS (No Cue Ball Rendered)
+// ============================================================
+function renderSenior() {
+  if (state.venue !== 'senior') return;
+  const s = state.senior;
+  const ov = document.getElementById('seniorOverlays');
+  const bl = document.getElementById('seniorBallLayer');
+
+  if (s.activeMode === 'roll') {
+    ov.innerHTML = `<line x1="300" y1="270" x2="900" y2="270" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    bl.innerHTML = `<g transform="translate(300,270)"><circle r="10.22" fill="#fff"/><rect x="-10.22" y="-5.6" width="20.44" height="11.2" fill="#f5b300"/><circle r="4.2" fill="#fff"/><text text-anchor="middle" dy="2.1" font-size="5.2" font-weight="900" fill="#000">9</text></g>`;
+  } else if (s.activeMode === 'speed') {
+    const z = (s.speedSelected===1||s.speedSelected===5)
+      ? `<rect x="800" y="70" width="100" height="400" fill="rgba(46,160,67,0.22)" stroke="#2ea043" stroke-width="2" stroke-dasharray="6 6" rx="4"/>`
+      : `<rect x="100" y="70" width="100" height="400" fill="rgba(212,175,55,0.22)" stroke="#d4af37" stroke-width="2" stroke-dasharray="6 6" rx="4"/>`;
+    ov.innerHTML = z;
+    bl.innerHTML = '';
+  } else {
+    ov.innerHTML = `<polygon points="700,270 795,215 795,325" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="400" y="170" width="200" height="200" rx="4" fill="rgba(46,160,67,0.18)" stroke="#2ea043" stroke-width="2" stroke-dasharray="6 6"/>`;
+    bl.innerHTML = '';
+  }
+
+  const deck = document.getElementById('seniorDeck');
+  const tabs = `
+    <div class="grid grid-cols-3 gap-1.5 mb-1">
+      <button onclick="setSeniorMode('roll')" class="py-2 px-1 text-xs font-bold rounded-lg border cursor-pointer ${s.activeMode==='roll'?'bg-[#18723b]/30 border-[#2ea043] text-[#56d364]':'bg-[#181f2a] border-[#2e3b4d] text-gray-400'}">⏱️ 15-Min Timer</button>
+      <button onclick="setSeniorMode('speed')" class="py-2 px-1 text-xs font-bold rounded-lg border cursor-pointer ${s.activeMode==='speed'?'bg-[#d4af37]/25 border-[#d4af37] text-[#ffd700]':'bg-[#181f2a] border-[#2e3b4d] text-gray-400'}">⏱️ Speeds 1,3,5,7</button>
+      <button onclick="setSeniorMode('8ball_break')" class="py-2 px-1 text-xs font-bold rounded-lg border cursor-pointer ${s.activeMode==='8ball_break'?'bg-[#58a6ff]/25 border-[#388bfd] text-[#58a6ff]':'bg-[#181f2a] border-[#2e3b4d] text-gray-400'}">🎱 8-Ball & Break</button>
+    </div>
+  `;
+
+  if (s.activeMode === 'roll') {
+    const mm = String(Math.floor(timerSec/60)).padStart(2,'0'), ss = String(timerSec%60).padStart(2,'0');
+    deck.innerHTML = tabs + `
+      <div class="bg-[#131822] border border-[#263142] rounded-xl p-4 flex flex-col gap-3.5 shadow">
+        <div class="flex justify-between text-xs"><span class="font-extrabold uppercase text-[#d4af37]">15-Minute Table Warm-Up Timer</span><span class="font-bold text-[#56d364]">Simonis 8-Ft</span></div>
+        <div class="bg-[#090d14] border border-[#263445] rounded-2xl p-5 flex flex-col items-center gap-2">
+          <span class="text-[11px] font-extrabold text-gray-400 uppercase tracking-widest">COUNTDOWN REMAINING</span>
+          <div class="text-5xl font-black tabular-nums tracking-widest ${timerSec===0?'text-[#ff7b72]':timerRunning?'text-[#56d364]':'text-[#d4af37]'}">${mm}:${ss}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="toggleTimer()" class="py-3.5 rounded-xl font-black text-base border-2 cursor-pointer ${timerRunning?'bg-[#d4af37]/25 border-[#d4af37] text-[#ffd700]':'bg-[#2ea043]/25 border-[#2ea043] text-[#56d364]'}">${timerRunning?'⏸ Pause Timer':timerSec===0?'▶ Restart (15m)':'▶ Start Timer'}</button>
+          <button onclick="resetTimer(900)" class="py-3.5 rounded-xl font-black text-sm bg-[#1c222c] border border-[#303a48] text-gray-300 cursor-pointer">↺ Reset 15m</button>
+        </div>
+        <div class="flex justify-between items-center pt-1 border-t border-[#1c2330] text-xs">
+          <div class="flex gap-1.5">
+            <button onclick="adjTimer(-60)" class="px-2.5 py-1 bg-[#181f2a] border border-[#2e3b4d] rounded-lg font-bold cursor-pointer">-1m</button>
+            <button onclick="adjTimer(60)" class="px-2.5 py-1 bg-[#181f2a] border border-[#2e3b4d] rounded-lg font-bold cursor-pointer">+1m</button>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="resetTimer(300)" class="px-2 py-1 bg-[#181f2a] border border-[#2e3b4d] rounded font-bold cursor-pointer">5m</button>
+            <button onclick="resetTimer(600)" class="px-2 py-1 bg-[#181f2a] border border-[#2e3b4d] rounded font-bold cursor-pointer">10m</button>
+            <button onclick="resetTimer(900)" class="px-2 py-1 bg-[#181f2a] border border-[#2e3b4d] rounded font-bold text-[#56d364] cursor-pointer">15m</button>
+          </div>
+        </div>
+      </div>`;
+  } else if (s.activeMode === 'speed') {
+    const fmt = item => `${item.hits}/${item.attempts} (${item.attempts>0?Math.round(item.hits/item.attempts*100):0}%)`;
+    deck.innerHTML = tabs + `
+      <div class="bg-[#131822] border border-[#263142] rounded-xl p-3 flex flex-col gap-2.5 shadow">
+        <div class="grid grid-cols-4 gap-1.5">${[1,3,5,7].map(sp=>`<button onclick="state.senior.speedSelected=${sp};saveState();renderSenior()" class="py-2 text-xs font-bold rounded border cursor-pointer ${s.speedSelected===sp?'bg-[#d4af37]/25 border-[#d4af37] text-[#ffd700]':'bg-[#181f2a] border-[#2e3b4d] text-gray-400'}">Speed ${sp}</button>`).join('')}</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="recSpeed(true)" class="py-2.5 rounded-lg font-bold text-xs bg-[#2ea043]/20 border border-[#2ea043] text-[#56d364] cursor-pointer">✓ Hit (1 Dia)</button>
+          <button onclick="recSpeed(false)" class="py-2.5 rounded-lg font-bold text-xs bg-[#da3633]/20 border border-[#da3633] text-[#ff7b72] cursor-pointer">▲ Long</button>
+          <button onclick="recSpeed(false)" class="py-2.5 rounded-lg font-bold text-xs bg-[#da3633]/20 border border-[#da3633] text-[#ff7b72] cursor-pointer">▼ Short</button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">${[1,3,5,7].map(sp=>`<div class="bg-[#0f131a] border border-[#232a36] rounded p-1.5 text-center"><div class="text-[10px] text-gray-400 font-bold">S${sp}</div><div class="text-[11px] font-black text-[#56d364]">${fmt(s.speedSession[sp])}</div></div>`).join('')}</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="resetSeniorSpeed()" class="py-1.5 text-xs font-bold text-gray-300 bg-[#1c222c] border border-[#303a48] rounded cursor-pointer">↺ Reset Session</button>
+          <button onclick="tapResetSeniorSpeedLife()" class="py-1.5 text-xs font-bold rounded border cursor-pointer ${confirmFlags.seniorSpeedLife?'bg-[#da3633] text-white font-black animate-confirm':'text-[#ff7b72] bg-[#1c222c] border-[#da3633]/40'}">${confirmFlags.seniorSpeedLife?'⚠️ Confirm?':'⚠️ Lifetime'}</button>
+        </div>
+      </div>`;
+  } else {
+    const rate = s.racksAttempted>0 ? Math.round((s.breakAndRuns+s.tableRuns)/s.racksAttempted*100) : 0;
+    deck.innerHTML = tabs + `
+      <div class="bg-[#131822] border border-[#263142] rounded-xl p-3 flex flex-col gap-2.5 shadow">
+        <div class="flex justify-between text-xs"><span class="font-extrabold uppercase text-[#d4af37]">8-Ball Break & Runout</span><span class="font-bold text-[#56d364]">Runout: ${rate}%</span></div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-[#0f131a] border border-[#232a36] rounded p-2"><div class="text-[10px] text-gray-400">Attempts</div><div class="text-xl font-black text-[#58a6ff]">${s.racksAttempted}</div></div>
+          <div class="bg-[#0f131a] border border-[#232a36] rounded p-2"><div class="text-[10px] text-gray-400">Break & Runs</div><div class="text-xl font-black text-[#56d364]">${s.breakAndRuns}</div></div>
+          <div class="bg-[#0f131a] border border-[#232a36] rounded p-2"><div class="text-[10px] text-gray-400">Table Runs</div><div class="text-xl font-black text-[#ffd700]">${s.tableRuns}</div></div>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="seniorBreak('parked')" class="py-2.5 rounded-lg font-bold text-xs bg-[#2ea043]/20 border border-[#2ea043] text-[#56d364] cursor-pointer">✓ Parked CB</button>
+          <button onclick="seniorBreak('ball')" class="py-2.5 rounded-lg font-bold text-xs bg-[#d4af37]/20 border border-[#d4af37] text-[#ffd700] cursor-pointer">+ Ball Made</button>
+          <button onclick="seniorBreak('lost')" class="py-2.5 rounded-lg font-bold text-xs bg-[#da3633]/20 border border-[#da3633] text-[#ff7b72] cursor-pointer">✕ Lost CB</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="seniorBreak('bnr')" class="py-3 rounded-xl font-black text-xs bg-[#2ea043]/20 border border-[#2ea043] text-[#56d364] cursor-pointer">★ Break & Run</button>
+          <button onclick="seniorBreak('tr')" class="py-3 rounded-xl font-black text-xs bg-[#d4af37]/20 border border-[#d4af37] text-[#ffd700] cursor-pointer">⚡ Table Run</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="resetSeniorBreak()" class="py-1.5 text-xs font-bold text-gray-300 bg-[#1c222c] border border-[#303a48] rounded cursor-pointer">↺ Reset Session</button>
+          <button onclick="tapResetSeniorBreakLife()" class="py-1.5 text-xs font-bold rounded border cursor-pointer ${confirmFlags.seniorBreakLife?'bg-[#da3633] text-white font-black animate-confirm':'text-[#ff7b72] bg-[#1c222c] border-[#da3633]/40'}">${confirmFlags.seniorBreakLife?'⚠️ Confirm?':'⚠️ Lifetime'}</button>
+        </div>
+      </div>`;
+  }
+}
+
+function setSeniorMode(m){ state.senior.activeMode=m; saveState(); renderSenior(); }
+function toggleTimer(){
+  if(timerRunning){ clearInterval(timerInterval); timerRunning=false; }
+  else {
+    if(timerSec===0) timerSec=900;
+    timerRunning=true;
+    timerInterval=setInterval(()=>{
+      timerSec--;
+      if(timerSec<=0){ clearInterval(timerInterval); timerRunning=false; timerSec=0; showToast('⏱️ 15-Minute Warm-Up Complete!'); }
+      renderSenior();
+    },1000);
+  }
+  renderSenior();
+}
+function resetTimer(sec){ clearInterval(timerInterval); timerRunning=false; timerSec=sec; renderSenior(); }
+function adjTimer(d){ timerSec=Math.max(0,timerSec+d); renderSenior(); }
+function recSpeed(hit){ const sp=state.senior.speedSelected; state.senior.speedSession[sp].attempts++; state.senior.speedLifetime[sp].attempts++; if(hit){state.senior.speedSession[sp].hits++; state.senior.speedLifetime[sp].hits++;} saveState(); renderSenior(); }
+function resetSeniorSpeed(){ state.senior.speedSession={1:{hits:0,attempts:0},3:{hits:0,attempts:0},5:{hits:0,attempts:0},7:{hits:0,attempts:0}}; saveState(); renderSenior(); }
+function tapResetSeniorSpeedLife(){ if(!confirmFlags.seniorSpeedLife){confirmFlags.seniorSpeedLife=true;renderSenior();setTimeout(()=>{confirmFlags.seniorSpeedLife=false;renderSenior();},3500);}else{confirmFlags.seniorSpeedLife=false;state.senior.speedLifetime={1:{hits:0,attempts:0},3:{hits:0,attempts:0},5:{hits:0,attempts:0},7:{hits:0,attempts:0}};saveState();renderSenior();} }
+function seniorBreak(t){
+  const s=state.senior;
+  if(t==='parked'){s.racksAttempted++;s.lifeRacksAttempted++;s.breaksParked++;s.lifeBreaksParked++;}
+  if(t==='lost'){s.racksAttempted++;s.lifeRacksAttempted++;}
+  if(t==='ball'){s.breakBallsMade++;s.lifeBreakBallsMade++;}
+  if(t==='bnr'){s.breakAndRuns++;s.lifeBreakAndRuns++;}
+  if(t==='tr'){s.tableRuns++;s.lifeTableRuns++;}
+  saveState(); renderSenior();
+}
+function resetSeniorBreak(){ state.senior.racksAttempted=0; state.senior.breakAndRuns=0; state.senior.tableRuns=0; state.senior.breakBallsMade=0; state.senior.breaksParked=0; saveState(); renderSenior(); }
+function tapResetSeniorBreakLife(){ if(!confirmFlags.seniorBreakLife){confirmFlags.seniorBreakLife=true;renderSenior();setTimeout(()=>{confirmFlags.seniorBreakLife=false;renderSenior();},3500);}else{confirmFlags.seniorBreakLife=false;state.senior.lifeRacksAttempted=0;state.senior.lifeBreakAndRuns=0;state.senior.lifeTableRuns=0;state.senior.lifeBreakBallsMade=0;state.senior.lifeBreaksParked=0;saveState();renderSenior();} }
+
+// ============================================================
+// VENUE / MODE NAVIGATION
+// ============================================================
+function switchVenue(v) {
+  state.venue = v; saveState();
+  document.getElementById('venueHome').classList.toggle('hidden', v !== 'home');
+  document.getElementById('venueSenior').classList.toggle('hidden', v !== 'senior');
+  document.getElementById('tabHome').className = v === 'home'
+    ? 'py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-[#be9761]/20 border-[#be9761] text-[#e5c38c] cursor-pointer flex items-center justify-center gap-2'
+    : 'py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-[#111620] border-[#232c3a] text-gray-400 cursor-pointer flex items-center justify-center gap-2';
+  document.getElementById('tabSenior').className = v === 'senior'
+    ? 'py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-[#18723b]/25 border-[#2ea043] text-[#56d364] cursor-pointer flex items-center justify-center gap-2'
+    : 'py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border-2 bg-[#111620] border-[#232c3a] text-gray-400 cursor-pointer flex items-center justify-center gap-2';
+  renderAll();
+}
+
+function changeHomeDifficulty(v) { state.diff = Number(v); generateHomeRack(); }
+function changeHomeMode(m) { state.homeMode = m; saveState(); generateHomeRack(); }
+function newHomeRackClick() {
+  if (state.homeMode === '8_ball') { state.match8.p1TurnsCompleted=0; state.match8.p2TurnsCompleted=0; state.match8.p1Suit=null; state.match8.p2Suit=null; state.match8.tableManuallyToggled=false; }
+  else if (state.homeMode === '9_ball') { state.match9.p1Fouls=0; state.match9.p2Fouls=0; state.match9.ballInHand=false; }
+  else { state.sp.rackMisses=0; }
+  saveState(); generateHomeRack();
+}
+
+function renderAll() {
+  document.getElementById('modeSelect').value = state.homeMode;
+  document.getElementById('diffSelect').value = String(state.diff);
+  renderHomeTable();
+  render8BallDeck();
+  render9BallDeck();
+  renderStraightPoolDeck();
+  renderSenior();
+}
+
+// Initialize App
+switchVenue(state.venue);
+generateHomeRack();
+</script>
+</body>
+</html>
